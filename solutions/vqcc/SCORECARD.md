@@ -5097,3 +5097,98 @@ unpredictable salt」明确说明私有盐正是为防止 seed grinding。把 `c
   都需要新的物理/编译构造，而不是再混公开件。
 - **没有提交，配额未动。** 下一个候选必须：三任务本地官方 PASS、默认盐 GM
   严格且明显 > 25.31234、用户明确批准。
+
+## 2026-11-13 补充一：以用户 25.44953（rank 177）为基线；公开件已到顶，进前 100 需新构造
+
+### 17. 当前真实基线（实测，非推算）
+
+用户最新提交 **25.44953**（ref 58278902，2026-11-12T16:29）已超过此前所有本地
+汇编值；`_tools/kprobe/state1113.py` 现场读数：
+
+- OURS rank **177** 25.44953（biubiu666）；rank 532 25.39570（bill123987）。
+- rank 90 = 25.57331（maoxin123）、rank 100 = **25.52982**、
+  rank 101 = 25.52410、rank 105 = 25.51769、rank 110 = 25.49891、
+  rank 120 = 25.46382、rank 150 = 25.44953（Paul Piper，并列）。
+- >25.5 有 109 队；>25.4 有 477 队。
+
+该提交的三件（本轮全部重新用**官方 verifier 默认盐**复算，本地 PASS 且
+GM 与 LB 完全吻合 = 25.449539）：
+
+| 任务 | 文件 sha256 前缀 | Q | 成本 | ratio |
+|---|---|---:|---:|---:|
+| invsqrt | `9c708f7b9abc` | 62 | 93,555.26267586512 | 22.1983689032 |
+| dqi | `4c81b7263c0b` | 892 | 371,569,582,947.2325（mean_tof 392,015.9318） | 65.7735850976 |
+| chem | e9cffb84/f21b8a87 npz + v22b 4,089 loaders | 427 | 297,237,044.9509761 | 11.2893047664 |
+
+出处（均为公开/已授权引用源，仅作数据读取、哈希与官方 verify，不执行第三方代码）：
+
+- `9c708f7b9abc` invsqrt：heliosli 2026-11-12 01:19 发布；`pramitdas/qcc-public-frontier-25-405`
+  与 `junmiaotiao/qcc-frontier-20261112{,c,d}` 均含同一字节。
+- `4c81b7263c0b` DQI：数据集 `maoxin123/qcc-dqi-392k-toffoli-decoder`
+  （1 文件 `dqi.kmb.xz`，11-12 发布）解压后 sha 即 4c81b726…；静态 392,346
+  （CCX 378,884 + CCZ 1,444 + CSWAP 12,018），mean 392,015.93（仅 0.08%
+  条件跳过）。这正是用户 exp74 描述里的「392k DQI」。
+- chem：`junmiaotiao/qcc-frontier-20261112d` 的 15 个 `angle_k_*.kmb`
+  逐槽静态 = 292,287,287,287,268,268,268,268,268,265,266,266,266,266,267
+  → Σ = **4,089**（= `angles_toffoli 8,178 / 2`），npz `submission.npz`
+  （sha `e9cffb841c4b…`，与 f21b8a87 的 angle_words 相同，可互换）。
+
+### 18. 公开件穷举：没有任何组件严格优于上述三件
+
+用 `asteriospanoras/qcc-circuit-atlas`（11-12 发布，8 次扫描、130 个公开
+notebook、1,719 行 `circuits.csv` + 338 行 `families.csv`，含全部公开
+invsqrt 的 `.kmx` 文本与 1,342 个 chem loader）：
+
+- **chem**：289 个完整 15-loader 家族中最小 `toffoli_static_sum` = **4,089**，
+  正是我们所取（alexchilton/attabeezy/the-real-150k 同字节）。次优 4,097
+  （apogean / evgendvorkin / kawh1111）。逐槽跨家族最小静态为 **257**，
+  但只出现在 J=3、25 个电路的家族里（Σ=6,425，因为电路数多 67%），
+  对我们的字表不可用；对同一字表做逐槽融合（alexchilton∪apogean）后
+  Σ 仍恰为 4,089（两套只在 slot 0–3 相差 +8，而 slot 0–3 取 alexchilton
+  时已是 4,089）。
+- **invsqrt**：62 量子比特族里最小静态 Toffoli = `9c708f7b` 的 **1,375**
+  （次优 `94b29cc52689` 1,378、`6c6a734d` 1,380）。Q=82/90/93 的候选
+  按 `Q*(tof+t/4)` 折算（≈1.0973×static）都明显更差。
+- **DQI**：atlas 51 件中最小静态 = `cd71c482` 394,698，其次 `9fcda0c1`
+  395,584；我们持有的 `4c81b726` 静态 **392,346** 更小（且 mean/static
+  0.9992 优于 eae396ba 的 0.982）。Q=888/889 的 avazaku/manwithacat 件
+  静态 434k–443k，按 `Q²T` 换算必然更差（Q=888 需 mean T < 395,559）。
+
+结论：**25.449539 就是「公开件最优汇编」的上界**，我们已经到达。
+
+### 19. 三个任务的杠杆量化（进前 100 需要 product ×1.009493）
+
+- **chem**：`T_total = 2·Σ + outer(317) + inner(4,095) + 2·75·(2·brot−1)`，
+  brot=8 时固定项 6,662；`Q_total = 84 + J·brot + max(303, ang_temp) = 427`
+  （J=5、brot=8、loader 恰好卡在 128 qubit 上限，ang_temp 77 被共享掉）。
+  因此 chem 只能靠 Σ 或 λ_eff：λ 硬地板 46.7862 → 至多 +0.26%；要 +0.95%
+  需 Σ 4,089 → 4,019（−70），而 289 个公开家族无一低于 4,089。
+  brot≤7 已被历史实验证伪（error₂ 349.7 mHa ≫ 20 mHa 门限，SCORECARD
+  「brot ≤ 7 cliff」），`chem_rbc_scan.py` 也确认 (R,B,C) 的最低启发式
+  成本出现在精度不可行的退化配置（R=2,B=4），当前 (8,143,44)/brot=8 是
+  精度门限下的最优。
+- **dqi**：`score = rep × Q² × mean_tof`，rep 已在 0-error 地板 1.1912605，
+  Q=892=840 强制 syndrome(70×12) + **52 ancilla**。要 +0.95% 需
+  Q=892 时 mean T 392,016 → 388,329（−0.94%），或每减 1 个 ancilla
+  允许 +~880 T（Q=888 → T ≤ 395,559；Q=880 → T ≤ 402,776）。
+  公开件无人低于 892 个 ancilla 的静态成本，且 392k 这一档正是
+  maoxin123 的私有 decoder 输出。
+- **invsqrt**：`score = 62 × (tof 1,213.865 + t_count/4)`，其中
+  `t_count = t_base(1.0) + 41 × rotation_t_count(eps)`，
+  `eps = π·min_margin/2^64/41`，而 `min_margin = min over shots(tol(x) − |相位误差|)`
+  是**任务容差**决定的（不是旋转角决定的），故 41 条 level≥4 旋转各约
+  28.76 个 T 基本固定；要 +0.95% 需 `toffoli_equivalent` 1,508.96 → 1,494.8
+  （−14.2，或 −57 个 T，或 Q 62→61.4）。当前公开最优只做到每次改动
+  ±2 个静态 Toffoli（94b29cc52689 比 6c6a734d 少 2），差距 7 倍。
+
+### 20. 本轮结论
+
+- 用户 25.44953（rank 177）与本地默认盐 GM 25.449539 一致；三个分件都已是
+  公开最优（atlas 全量核对），**没有可汇编的公开提升**。
+- 前 100 门限 25.52982 需要 product ×1.0095，等价于 chem Σ −70、
+  或 DQI T −3,687、或 DQI 减 4–12 个 ancilla、或 invsqrt −14 个
+  toffoli_equivalent；四条都需要**新构造**（重写 RS-MBUC 解码器 /
+  重综合 ANGLE QROM / 重做 invsqrt 相位块），不是再混公开件。
+- 排行榜前 100 的队（如 rank 90 = 25.57331）显然持有未公开的更优 decoder。
+- **没有提交，配额未动。** 一旦出现新构造并通过三任务官方 PASS + 默认盐
+  GM 明显 > 25.44953，再请用户批准提交。
