@@ -26,4 +26,24 @@ notebook exactly as pushed to Kaggle plus its `kernel-metadata.json`.
 | [ntl-0-724-pb320-check](ntl-0-724-pb320-check/) | 2026-11-26 | PB320 variant, submitted ref 58925780, pending |
 | [ntl-0-724-pb320-unlock-check](ntl-0-724-pb320-unlock-check/) | 2026-11-26 | PB320 x unlocked coverage stacked variant, staged not submitted |
 
+| [ntl-0-728-fork-flow-check](ntl-0-728-fork-flow-check/) | 2026-11-27 | areebbb 0.728 lineup fork, LB 0.725 |
+| [ntl-0-728-fuse-check](ntl-0-728-fuse-check/) | 2026-11-27 | PB320 + 0.728 deltas fuse, LB 0.722 |
+| [ntl-0-730-fork-flow-check](ntl-0-730-fork-flow-check/) | 2026-11-28 | mathleteutd GLM queue-ramp fork, LB 0.729 |
+| [ntl-0-730-nc-fork-flow-check](ntl-0-730-nc-fork-flow-check/) | 2026-12-02 | lightningv08 neighbor-collision fork, LB 0.728 |
+| [ntl-0-731exp-kozy-fork-check](ntl-0-731exp-kozy-fork-check/) | 2026-12-06 | kozykappa 0.731exp fork, LB 0.729 (redraw 0.730) |
+| [ntl-0-733-sanpier-fork-check](ntl-0-733-sanpier-fork-check/) | 2026-12-12 | sanpier class-tagged LM fork, LB 0.732 |
+| [ntl-0-734-lightning-fork-check](ntl-0-734-lightning-fork-check/) | 2026-12-12 | lightningv08 style & pairs fork, LB 0.730 |
+| [ntl-0-734-areebbb-fork-check](ntl-0-734-areebbb-fork-check/) | 2026-12-12 | areebbb apostrophe-veto fork, LB 0.733 |
+| [ntl-0-737-kozykappa-fork-check](ntl-0-737-kozykappa-fork-check/) | 2026-12-14 | kozykappa ATLAS pair-review fork (kirilltym lineage), LB 0.737 |
+| [ntl-0-741-kozykappa-fork-check](ntl-0-741-kozykappa-fork-check/) | 2026-12-15 | kozykappa matched-calibration fork, LB 0.736 |
+| [ntl-0-743-lightningv08-fork-check](ntl-0-743-lightningv08-fork-check/) | 2026-12-15 | lightningv08 paired-ATLAS fork, hidden-set timeout scoreless |
+| [ntl-0-743-banany-fork-check](ntl-0-743-banany-fork-check/) | 2026-12-16 | banany338 0.743 same-code different-image fork, staged not submitted |
+| [ntl-0-744-aik-fork-check](ntl-0-744-aik-fork-check/) | 2026-12-16 | aikhmelnytskyy sibling tiebreak fork, LB 0.744 |
+| [ntl-eval744-capture](ntl-eval744-capture/) | 2026-12-17 | 0.744 pipeline eval capture on proxy set, not a submission |
+| [ntl-0-752-paysis-fork-check](ntl-0-752-paysis-fork-check/) | 2026-12-18 | paysis 27B NF4 reader fork, hidden-set timeout scoreless |
+| [ntl-0-754-kozy-fork-check](ntl-0-754-kozy-fork-check/) | 2026-12-18 | kozykappa 27B reader weight 2.20 fork, LB 0.754 (team best) |
+| [ntl-0789-vkmxoa-fork-check](ntl-0789-vkmxoa-fork-check/) | 2026-12-19 | vkmxoa cluster-assign fork, LB 0.754 (claim 0.789 unproven) |
+| [ntl-0-755-wellkilo-fork-check](ntl-0-755-wellkilo-fork-check/) | 2026-12-20 | wellkilo cross-family ATLAS fork, LB 0.746 |
+| [ntl-0-756-lightning-fork-check](ntl-0-756-lightning-fork-check/) | 2026-12-21 | lightningv08 cross-family ATLAS fork, submitted pending |
+
 Standalone configs live in [`../configs/`](../configs/) (`ll_model_e4.json` = the E4 prefix-320 likelihood head).
