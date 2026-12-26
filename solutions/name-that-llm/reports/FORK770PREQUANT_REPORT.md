@@ -27,3 +27,7 @@
 ## 监听与状态
 - 分数监听 cron：`ntl-posuto-prequant-60399957-score-watch`（goal name-that-llm-model-attribution 拥有、30 分钟、PENDING 静默、出分向侧边聊天汇报并自停、更新状态文件 team_best 只升不降）。
 - 状态文件 `frontier_watch_state.json` 已追加本发 pending/watch_submissions/seen 结果（读-改-写，未覆盖 0772 并发更新）；观察记入 `~/memory/2026-12-24.md`，未改 MEMORY.md。
+
+## 出分结果（2026-12-25）
+
+- ref **60399957** COMPLETE **0.768**，名义刷新队内最好（0.767 → 0.768，+0.001，0.012 噪声带内）。同字节勿重交。

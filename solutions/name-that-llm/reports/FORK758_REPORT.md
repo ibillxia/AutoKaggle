@@ -8,3 +8,7 @@
 - Kernel ibillxia/ntl-0-758-wellkilo-fork-check v2; submission **ref 60236279 PENDING** 2026-12-21 20:51 UTC, 3 submissions remaining that UTC day, patrol submissions 2/2 UTC Dec21.
 - Expected landing: author proven 0.758, +0.001 vs team_best — well inside 0.012 noise band; may land 0.755-0.758. Value is following the proven board generation, not a generational jump.
 - Score-watch cron ntl-wellkilo-60236279-score-watch (30m, goal-owned).
+
+## 出分结果（2026-12-22）
+
+- ref **60236279** COMPLETE **0.757**，与队内最好持平，宣称 +0.001 未兑现，未刷新。同字节勿重交。

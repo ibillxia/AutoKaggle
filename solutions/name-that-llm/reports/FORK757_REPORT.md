@@ -9,3 +9,7 @@
 - Expected landing: author 0.757, +0.001 vs team_best — well inside 0.012 noise band; may land 0.754–0.757. Value is following the proven flash-gate generation, not a generational jump.
 - Leaderboard 2026-12-21 16:43 CST: top 0.844, ≥0.789:44, ≥0.770:74, ≥0.758:140, ≥0.757:172, ≥0.756:284; team rank 208/10,689.
 - Submitted: ref 60209823 PENDING 2026-12-21 08:49 UTC, 4 submissions remaining today, patrol submissions 1/2 UTC day. Score-watch cron ntl-maratsaratov-60209823-score-watch (30m).
+
+## 出分结果（2026-12-22）
+
+- ref **60209823** COMPLETE **0.757**，与作者榜面逐位一致，刷新队内最好（0.756 → 0.757，+0.001，0.012 噪声带内名义刷新）。同字节勿重交。
