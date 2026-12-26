@@ -21,4 +21,11 @@
 
 - kernel `ibillxia/ntl-0-791-posuto-fork-check` v1 私有已 push（2026-12-26 约 17:10 CST），push 后数分钟仍 QUEUED。
 - 提交监听 cron `ntl-posuto791-submit-watch` 已挂（goal 拥有、15 分钟、delivery 侧边聊天）：COMPLETE 后核当日 UTC 额度（push 时 5/5、巡查触发 0/2）与防重复，自动提交 `posuto-0.791 fork 20261226`、回查 ref、转分数监听 `ntl-posuto-<ref>-score-watch` 并自停；ERROR 汇报根因自停、不自动 v2。
-- ref：待监听回填。
+- ref：**60498125**，2026-12-26 19:49 CST（11:49 UTC）提交，description `posuto-0.791 fork 20261226`，回查 PENDING。kernel 同轮查得 COMPLETE；提交前核对无 posuto-0.791 既有提交、当日 UTC 已用 0/5，提交后剩 4 次（CLI 回报）。
+- 分数监听 cron `ntl-posuto-60498125-score-watch` 已挂（goal 拥有、30 分钟、delivery 侧边聊天 efeb4e8c-185b-441a-bc1f-3804a9e3420f）；提交监听 `ntl-posuto791-submit-watch` 自停。宣称 0.791 仍未证（巡查 18:43 CST 作者榜面升至 0.775，非本本已证），五 reader + pair 隐藏集超时风险不变；同字节不重交、不换源。
+
+## 出分结果（2026-12-27 02:29 CST 查）
+
+- ref 60498125 **COMPLETE，publicScore 0.760**（未超时，有分）。
+- 与队内最好 0.775（siemmebrahtu fork ref 60442519）差 **−0.015**，超出 0.012 噪声带，属实质低于队内最好，**未刷新**；与宣称 0.791 差 −0.031，宣称未兑现。
+- team_best 保持 0.775，current_config 不变；pending 已清除 ref 60498125，seen 与 watch_submissions 已回填。同字节不重交、不换源。
