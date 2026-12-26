@@ -47,3 +47,19 @@ notebook exactly as pushed to Kaggle plus its `kernel-metadata.json`.
 | [ntl-0-756-lightning-fork-check](ntl-0-756-lightning-fork-check/) | 2026-12-21 | lightningv08 cross-family ATLAS fork, submitted pending |
 
 Standalone configs live in [`../configs/`](../configs/) (`ll_model_e4.json` = the E4 prefix-320 likelihood head).
+
+| [ntl-0-756-tiebreak-check](ntl-0-756-tiebreak-check/) | 2026-12-21 | aik tie-break transplant rehearsal on 0.756, eval flips 0 rows, not submitted |
+| [ntl-0-757-marat-fork-check](ntl-0-757-marat-fork-check/) | 2026-12-21 | maratsaratov flash morphology gate fork, LB 0.757 |
+| [ntl-0-758-wellkilo-fork-check](ntl-0-758-wellkilo-fork-check/) | 2026-12-22 | wellkilo Kimi 0.08 fork, LB 0.757 (tie) |
+| [ntl-0-758-lightning-fork-check](ntl-0-758-lightning-fork-check/) | 2026-12-22 | lightningv08 flash-pairs fork, hidden-set timeout scoreless |
+| [ntl-0-764-omer-fork-check](ntl-0-764-omer-fork-check/) | 2026-12-22 | omer bi-cluster readers fork, hidden-set timeout scoreless |
+| [ntl-0-766-banany-fork-check](ntl-0-766-banany-fork-check/) | 2026-12-23 | banany338 V39 fork, LB 0.767 |
+| [ntl-0-769-banany-v16-fork-check](ntl-0-769-banany-v16-fork-check/) | 2026-12-24 | banany338 V16 supervisor variant of 0.769 generation, LB 0.740 |
+| [ntl-0-772-posuto-fork-check](ntl-0-772-posuto-fork-check/) | 2026-12-24 | posuto all5 five-reader fork (claim 0.772 unproven), hidden-set timeout scoreless |
+| [ntl-0-770-posuto-prequant-fork-check](ntl-0-770-posuto-prequant-fork-check/) | 2026-12-24 | posuto prequant fork, LB 0.768 |
+| [ntl-0-773-omer-fork-check](ntl-0-773-omer-fork-check/) | 2026-12-25 | omer four-reader fork w/ public double-quant copies, hidden-set timeout scoreless |
+| [ntl-0-773-areebbb-fork-check](ntl-0-773-areebbb-fork-check/) | 2026-12-25 | areebbb deadline-preserve adaptation fork, LB 0.773 |
+| [ntl-0-775-siemmebrahtu-fork-check](ntl-0-775-siemmebrahtu-fork-check/) | 2026-12-25 | siemmebrahtu supervisor fork, LB 0.775 (team best) |
+| [ntl-0-791-posuto-fork-check](ntl-0-791-posuto-fork-check/) | 2026-12-26 | posuto pair-five fork (claim 0.791 unproven), pending at sync time |
+
+From the 0.756-tiebreak batch onward notebooks are not vendored here (embedded ~450-516KB base64 archive cells); each kernel directory holds `kernel-metadata.json` plus `KERNEL.md` with the pushed notebook's md5, cell counts and mechanism note.
