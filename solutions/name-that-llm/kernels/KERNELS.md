@@ -60,6 +60,12 @@ Standalone configs live in [`../configs/`](../configs/) (`ll_model_e4.json` = th
 | [ntl-0-773-omer-fork-check](ntl-0-773-omer-fork-check/) | 2026-12-25 | omer four-reader fork w/ public double-quant copies, hidden-set timeout scoreless |
 | [ntl-0-773-areebbb-fork-check](ntl-0-773-areebbb-fork-check/) | 2026-12-25 | areebbb deadline-preserve adaptation fork, LB 0.773 |
 | [ntl-0-775-siemmebrahtu-fork-check](ntl-0-775-siemmebrahtu-fork-check/) | 2026-12-25 | siemmebrahtu supervisor fork, LB 0.775 (team best) |
-| [ntl-0-791-posuto-fork-check](ntl-0-791-posuto-fork-check/) | 2026-12-26 | posuto pair-five fork (claim 0.791 unproven), pending at sync time |
+| [ntl-0-791-posuto-fork-check](ntl-0-791-posuto-fork-check/) | 2026-12-26 | posuto pair-five fork (claim 0.791 unproven), LB 0.760 |
+
+| [ntl-0-780-gatewood-fork-check](ntl-0-780-gatewood-fork-check/) | 2026-12-27 | gatewood equal four-reader fork, LB 0.780 (team best) |
+| [ntl-0-780-eq-siem-variant](ntl-0-780-eq-siem-variant/) | 2026-12-28 | self variant: siem775 base + equal readers, LB 0.764 |
+| [ntl-0-783-harshita-fork-check](ntl-0-783-harshita-fork-check/) | 2026-12-29 | harshitakumari256 strong Sinkhorn class-balance fork (author 0.783), LB 0.770 |
+| [ntl-0-785-dennis-fork-check](ntl-0-785-dennis-fork-check/) | 2026-12-29 | dennis6886 class balance + paired Kimi review fork, LB 0.785 (team best) |
+| [ntl-0-796-areebbb-fork-check](ntl-0-796-areebbb-fork-check/) | 2026-12-31 | areebbb writer-model fork (author 0.796, adapter via public mirror), submitted ref 60750102 pending |
 
 From the 0.756-tiebreak batch onward notebooks are vendored in archive-stripped form: all code/markdown cells verbatim, embedded encoded-archive strings (~450-516KB payloads; the 0.775/0.791 lineage also carries many 2-14KB stage payloads) replaced by empty-string placeholders annotated with the original length and ipynb md5, outputs cleared. Each kernel directory holds the stripped `.ipynb`, `kernel-metadata.json`, and `KERNEL.md` with the pushed notebook's md5, cell counts and mechanism note; pull the original bytes from Kaggle by md5 to reproduce exactly.
